@@ -1,0 +1,39 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(bao status *)",
+      "Bash(ls -la ~/openbao; echo \"---\"; find ~/openbao -maxdepth 2 -iname \"*.env*\" -o -iname \"*config*\" 2>/dev/null | head -20; echo \"---hosts---\"; grep -i openbao /etc/hosts 2>&1)",
+      "Read(//private/etc/**)",
+      "Bash(export BAO_ADDR=https://127.0.0.1:8200)",
+      "Bash(export BAO_CACERT=/Users/julian.hernandez/openbao/certs/ca.pem)",
+      "Bash(bao token *)",
+      "Bash(export BAO_NAMESPACE=datadog)",
+      "Bash(bao kv *)",
+      "Bash(bao secrets *)",
+      "Bash(bao list *)",
+      "Bash(bao auth *)",
+      "Skill(run)",
+      "Skill(run:*)",
+      "Bash(disown)",
+      "Bash(echo \"started with pid $!\")",
+      "Bash(curl -s http://localhost:3001/health)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\\\\n\" http://localhost:5173)",
+      "Bash(lsof -i :5173 -sTCP:LISTEN -P)",
+      "Bash(lsof -i :3001 -sTCP:LISTEN -P)",
+      "Bash(pkill -f \"ts-node-dev\")",
+      "Bash(pkill -f \"node_modules/.bin/vite\")",
+      "Bash(pkill -f \"concurrently.*dev --workspace\")",
+      "Bash(curl -s http://localhost:5173/api/orgs)",
+      "Bash(ln -s ../.env .env)",
+      "Bash(nohup npm run dev)",
+      "Bash(curl -s http://localhost:3001/api/orgs)",
+      "Bash(python3 -c \"import json,sys; d=json.load\\(sys.stdin\\); print\\(d[0]['id'] if d else 'NO ORGS'\\)\")",
+      "Bash(curl -s -X PUT http://localhost:3001/api/orgs/0ecf8d94-aa96-4ca7-a362-0e03c943addd -H 'Content-Type: application/json' -d '{\"apiKey\":\"testapikey12345678\",\"appKey\":\"testappkey123456789\"}')",
+      "Bash(curl -s -X POST http://localhost:3001/api/orgs/0ecf8d94-aa96-4ca7-a362-0e03c943addd/validate)",
+      "Bash(curl -s \"http://localhost:3001/api/scans?orgId=0ecf8d94-aa96-4ca7-a362-0e03c943addd\")",
+      "Bash(curl -s \"http://localhost:5173/api/scans?orgId=0ecf8d94-aa96-4ca7-a362-0e03c943addd\")",
+      "Bash(python3 -c ' *)",
+      "Bash(curl -s http://localhost:3001/api/orgs/0ecf8d94-aa96-4ca7-a362-0e03c943addd)"
+    ]
+  }
+}
