@@ -33,7 +33,18 @@
       "Bash(curl -s \"http://localhost:3001/api/scans?orgId=0ecf8d94-aa96-4ca7-a362-0e03c943addd\")",
       "Bash(curl -s \"http://localhost:5173/api/scans?orgId=0ecf8d94-aa96-4ca7-a362-0e03c943addd\")",
       "Bash(python3 -c ' *)",
-      "Bash(curl -s http://localhost:3001/api/orgs/0ecf8d94-aa96-4ca7-a362-0e03c943addd)"
+      "Bash(curl -s http://localhost:3001/api/orgs/0ecf8d94-aa96-4ca7-a362-0e03c943addd)",
+      "Bash(npx --yes playwright --version)",
+      "Bash(node -e \"require.resolve\\('playwright'\\)\")",
+      "Bash(npm ls *)",
+      "Bash(npx --yes playwright screenshot --browser chromium http://localhost:5173/overview overview.png)",
+      "Bash(npx --yes playwright install chromium)",
+      "Bash(npx --yes playwright screenshot --browser chromium --viewport-size=1440,900 http://localhost:5173/overview overview.png)",
+      "Bash(npx --yes playwright screenshot --browser chromium --viewport-size=1440,900 http://localhost:5173/overview overview2.png)",
+      "Bash(npx --yes playwright screenshot --browser chromium --viewport-size=1440,900 \"http://localhost:5173/overview\" cmdk.png --wait-for-timeout=500)",
+      "Bash(node -e ' *)",
+      "Bash(npm init *)",
+      "Bash(node probe.js)"
     ]
   }
 }
