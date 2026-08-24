@@ -390,7 +390,20 @@
       "Bash(curl -sk \"https://localhost:3001/api/tagging/maturity-assessment?orgId=ubshmbmhwxejn7vv\")",
       "Bash(python3 -c \"import json,sys; d=json.load\\(sys.stdin\\); print\\(d['promptText'][:200]\\); print\\('...'\\); print\\('{{' in d['promptText']\\)\")",
       "Bash(node verify-ui.mjs)",
-      "Bash(git add *)"
+      "Bash(git add *)",
+      "Bash(curl -sk \"https://localhost:3001/api/usage?orgId=ubshmbmhwxejn7vv\")",
+      "Bash(curl -sk \"https://localhost:3001/api/usage?orgId=f9c811a2-cb64-11ee-aa67-da7ad0900002\")",
+      "Bash(sqlite3 backend/data/health-check.db \"SELECT id, org_id, status, completed_at FROM scan_runs WHERE org_id='f9c811a2-cb64-11ee-aa67-da7ad0900002' AND status='completed' ORDER BY completed_at DESC LIMIT 5;\")",
+      "Bash(sqlite3 data/health-check.db)",
+      "Bash(curl -sk \"https://localhost:3001/api/usage/product-cost-history?orgId=f9c811a2-cb64-11ee-aa67-da7ad0900002&productName=Infrastructure\")",
+      "Bash(node verify-usage.mjs)",
+      "Bash(sqlite3 data/health-check.db \"SELECT scan_run_id, report_month, cost_json FROM usage_summary WHERE org_id='f9c811a2-cb64-11ee-aa67-da7ad0900002' ORDER BY report_month;\")",
+      "Bash(node verify-usage2.mjs)",
+      "Bash(sqlite3 data/health-check.db \"SELECT scan_run_id, report_month, cost_json FROM usage_summary WHERE org_id='f9c811a2-cb64-11ee-aa67-da7ad0900002';\")",
+      "Bash(sqlite3 /Users/julian.hernandez/Workspace/dd-api-ai/backend/data/health-check.db \"SELECT id, scan_run_id, report_month, collected_at FROM usage_summary WHERE org_id='f9c811a2-cb64-11ee-aa67-da7ad0900002' ORDER BY report_month;\")",
+      "Bash(sqlite3 /Users/julian.hernandez/Workspace/dd-api-ai/backend/data/health-check.db)",
+      "Bash(sqlite3 /Users/julian.hernandez/Workspace/dd-api-ai/backend/data/health-check.db \"SELECT id, scan_run_id, report_month, cost_json FROM usage_summary WHERE org_id='f9c811a2-cb64-11ee-aa67-da7ad0900002' ORDER BY report_month;\")",
+      "Bash(git fetch *)"
     ],
     "additionalDirectories": [
       "/Users/julian.hernandez/Workspace/dd-api-ai/.claude/skills/dd-architecture-healthcheck/snapshots/testorg",
