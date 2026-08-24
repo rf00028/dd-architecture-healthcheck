@@ -470,7 +470,13 @@
       "Bash(mkdir -p /tmp/dd-init-test)",
       "Bash(cp -r /Users/julian.hernandez/Workspace/dd-api-ai/. /tmp/dd-init-test/)",
       "Bash(rm -f /tmp/dd-init-test/.env)",
-      "Bash(bash scripts/init.sh)"
+      "Bash(bash scripts/init.sh)",
+      "Bash(npx --no-install playwright install --dry-run chromium)",
+      "Bash(node -e \"console.log\\(require.resolve\\('playwright'\\)\\)\")",
+      "Bash(node -e \"console.log\\(require.resolve\\('playwright-core'\\)\\)\")",
+      "Bash(node capture.js)",
+      "Bash(CAPTURE_LOGIN='julian.hernandez@datadoghq.com' CAPTURE_PASS='Integro!20' node capture.js)",
+      "Bash(ps -o pid,lstart,command -p 75359)"
     ],
     "additionalDirectories": [
       "/Users/julian.hernandez/Workspace/dd-api-ai/.claude/skills/dd-architecture-healthcheck/snapshots/testorg",
