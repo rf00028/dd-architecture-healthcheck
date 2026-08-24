@@ -403,7 +403,15 @@
       "Bash(sqlite3 /Users/julian.hernandez/Workspace/dd-api-ai/backend/data/health-check.db \"SELECT id, scan_run_id, report_month, collected_at FROM usage_summary WHERE org_id='f9c811a2-cb64-11ee-aa67-da7ad0900002' ORDER BY report_month;\")",
       "Bash(sqlite3 /Users/julian.hernandez/Workspace/dd-api-ai/backend/data/health-check.db)",
       "Bash(sqlite3 /Users/julian.hernandez/Workspace/dd-api-ai/backend/data/health-check.db \"SELECT id, scan_run_id, report_month, cost_json FROM usage_summary WHERE org_id='f9c811a2-cb64-11ee-aa67-da7ad0900002' ORDER BY report_month;\")",
-      "Bash(git fetch *)"
+      "Bash(git fetch *)",
+      "Bash(curl -sk -X PATCH \"https://localhost:3001/api/feature-flags/page.synthetics\" -H \"Content-Type: application/json\" -d '{\"enabled\": false}')",
+      "Bash(node verify-ffnav.mjs)",
+      "Bash(curl -sk -X PATCH \"https://localhost:3001/api/feature-flags/page.synthetics\" -H \"Content-Type: application/json\" -d '{\"enabled\": true}')",
+      "Bash(curl -sk \"https://localhost:3001/api/feature-flags\")",
+      "Bash(node verify-center.mjs)",
+      "Bash(node measure-center.mjs)",
+      "Bash(node verify-calc.mjs)",
+      "Bash(curl -sk -X PATCH \"https://localhost:3001/api/feature-flags/page.calculators\" -H \"Content-Type: application/json\" -d '{\"enabled\": true}')"
     ],
     "additionalDirectories": [
       "/Users/julian.hernandez/Workspace/dd-api-ai/.claude/skills/dd-architecture-healthcheck/snapshots/testorg",
